@@ -1,0 +1,210 @@
+/**
+ * Kasirku v2.0 — 24 Mandatory UI States (DESIGN.md §5)
+ */
+
+@keyframes kasirku-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes kasirku-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kasirku-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes kasirku-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.state-skeleton {
+  display: block;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-alt) 25%,
+    var(--color-border) 50%,
+    var(--color-surface-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: kasirku-shimmer 1.2s infinite linear;
+}
+
+.state-skeleton--line {
+  height: 16px;
+  margin-bottom: var(--space-2);
+}
+
+.state-skeleton--card {
+  height: 140px;
+}
+
+.state-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  background-color: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+}
+
+.state-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+  animation: kasirku-spin 0.75s linear infinite;
+}
+
+.state-empty,
+.state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.state-error {
+  border-style: solid;
+  border-color: var(--color-danger);
+  background-color: var(--surface-danger-soft);
+}
+
+.state-empty__icon,
+.state-error__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  font-size: var(--text-h1);
+}
+
+.state-error__icon {
+  background-color: var(--surface-danger-soft);
+  color: var(--color-danger);
+}
+
+.state-locked {
+  position: relative;
+  overflow: hidden;
+}
+
+.state-locked__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+  background-color: var(--surface-locked-overlay);
+  backdrop-filter: blur(4px);
+}
+
+.state-locked__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface);
+  color: var(--color-locked);
+  box-shadow: var(--elevation-1);
+}
+
+.state-readonly {
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+}
+
+.state-offline-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-offline);
+  color: var(--color-text-inverse);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+[data-offline="true"] .state-offline-banner {
+  display: flex;
+}
+
+.state-pin-error {
+  animation: kasirku-shake var(--duration-slow) ease-in-out;
+}
+
+.state-pulse {
+  animation: kasirku-pulse 400ms var(--ease-out);
+}
+
+.state-deleting {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.state-exporting {
+  border-color: var(--color-info);
+  background-color: var(--surface-info-soft);
+}
+
+.state-guard-failed {
+  border: 2px solid var(--color-danger);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-expired);
+}
+
+.state-cutover-progress {
+  border: 2px solid var(--color-maintenance);
+  background-color: var(--surface-warning-soft);
+}

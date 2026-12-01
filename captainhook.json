@@ -1,0 +1,48 @@
+{
+  "config": {
+    "verbosity": "normal",
+    "fail-on-unknown-error": true
+  },
+  "pre-commit": {
+    "enabled": true,
+    "actions": [
+      {
+        "action": "./vendor/bin/pint --test",
+        "conditions": [],
+        "options": {}
+      },
+      {
+        "action": "npm run lint:js",
+        "conditions": [],
+        "options": {}
+      },
+      {
+        "action": "npm run lint:css",
+        "conditions": [],
+        "options": {}
+      },
+      {
+        "action": "npm run format:check",
+        "conditions": [],
+        "options": {}
+      },
+      {
+        "action": "gitleaks protect --staged --redact",
+        "conditions": [],
+        "options": {}
+      }
+    ]
+  },
+  "commit-msg": {
+    "enabled": true,
+    "actions": [
+      {
+        "action": "\\CaptainHook\\App\\Hook\\Message\\Action\\Beams",
+        "options": {
+          "subjectLength": 72,
+          "bodyLineLength": 100
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh" 2>/dev/null || true
+
+echo "[Kasirku Pre-Commit] Running Vanilla JS, CSS, Formatting & Secret Checks..."
+
+# 1. ESLint (Vanilla JS enforcement)
+npm run lint:js || exit 1
+
+# 2. Stylelint (CSS token & BEM enforcement)
+npm run lint:css || exit 1
+
+# 3. Prettier check
+npm run format:check || exit 1
+
+# 4. Laravel Pint (if vendor exists)
+if [ -f "./vendor/bin/pint" ]; then
+  ./vendor/bin/pint --test || exit 1
+fi
+
+# 5. Gitleaks (if installed locally)
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --verbose || exit 1
+fi
+
+echo "[Kasirku Pre-Commit] All checks passed!"

@@ -1,0 +1,137 @@
+/**
+ * Kasirku v2.0 — Badges (Status, Env, Immutable, Hold, Printer, Low Stock, Gate)
+ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.badge--active,
+.badge--success {
+  background-color: var(--surface-success-soft);
+  color: var(--color-success);
+}
+
+.badge--trial {
+  background-color: var(--surface-warning-soft);
+  color: var(--color-offline);
+}
+
+.badge--grace,
+.badge--warning {
+  background-color: var(--surface-warning-soft);
+  color: var(--color-warning);
+}
+
+.badge--expired,
+.badge--danger {
+  background-color: var(--surface-danger-soft);
+  color: var(--color-danger);
+}
+
+.badge--pending,
+.badge--info {
+  background-color: var(--surface-info-soft);
+  color: var(--color-info);
+}
+
+.badge--archived,
+.badge--muted {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text-muted);
+}
+
+.badge--upgrade {
+  background-color: var(--surface-upgrade-soft);
+  color: var(--color-upgrade);
+}
+
+.badge--kasbon {
+  background-color: var(--surface-support-soft);
+  color: var(--color-support);
+}
+
+.immutable-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-immutable-soft);
+  color: var(--color-immutable);
+  box-shadow: var(--shadow-immutable);
+  font-family: var(--font-mono);
+  font-size: var(--text-immutable);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.env-badge {
+  position: relative;
+  z-index: var(--z-env-badge);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-inverse);
+  font-size: var(--text-env-badge);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-env-badge);
+}
+
+.env-badge--local,
+.env-badge--dev {
+  background-color: var(--color-dev);
+}
+
+.env-badge--staging {
+  background-color: var(--color-staging);
+}
+
+.env-badge--prod-test {
+  background-color: var(--color-prod-test);
+  color: var(--color-text);
+}
+
+.env-badge--production {
+  background-color: var(--color-production);
+}
+
+.hold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-warning-soft);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.printer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}

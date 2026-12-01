@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="44" viewBox="0 0 212 44" role="img" aria-label="Kasirku">
+  <defs>
+    <linearGradient id="kasirkuLockupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29B6B3" />
+      <stop offset="100%" stop-color="#196D6B" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="40" height="40" rx="9" fill="url(#kasirkuLockupGrad)" />
+  <path
+    d="M14.5 11.5h4.2v8.8l8.4-8.8h5.3l-9.5 9.6 9.8 10.4h-5.4l-8.6-9v9h-4.2V11.5Z"
+    fill="#FFFFFF"
+  />
+  <text
+    x="52"
+    y="31"
+    fill="#1A2B2E"
+    font-family="Inter, system-ui, -apple-system, sans-serif"
+    font-size="25"
+    font-weight="700"
+    letter-spacing="-0.02em"
+  >
+    Kasirku
+  </text>
+</svg>

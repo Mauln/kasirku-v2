@@ -1,0 +1,116 @@
+/**
+ * Kasirku v2.0 — Navigation (Mobile Bottom Tabs, Tablet Collapsible Sidebar, Desktop Topbar)
+ */
+
+.nav-sidebar {
+  display: none;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-3);
+}
+
+.nav-sidebar--admin {
+  background-color: var(--color-primary-dark);
+  color: var(--color-text-inverse);
+  border-right-color: transparent;
+}
+
+.nav-sidebar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-3);
+}
+
+.nav-sidebar--admin .nav-sidebar__brand {
+  border-bottom-color: var(--glass-bg);
+}
+
+.nav-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-sidebar__link:hover {
+  background-color: var(--color-surface-alt);
+  text-decoration: none;
+}
+
+.nav-sidebar__link--active {
+  background-color: var(--surface-primary-soft);
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.nav-sidebar--admin .nav-sidebar__link {
+  color: var(--color-text-inverse);
+}
+
+.nav-sidebar--admin .nav-sidebar__link:hover,
+.nav-sidebar--admin .nav-sidebar__link--active {
+  background-color: var(--color-primary);
+}
+
+.nav-bottom {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--elevation-2);
+}
+
+.nav-bottom__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 44px;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nav-bottom__item--active {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+@media (width >= 640px) {
+  .nav-bottom {
+    display: none;
+  }
+
+  .nav-sidebar {
+    display: flex;
+  }
+}

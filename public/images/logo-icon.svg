@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Kasirku App Icon">
+  <defs>
+    <linearGradient id="kasirkuIconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#29B6B3" />
+      <stop offset="100%" stop-color="#196D6B" />
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="106" fill="url(#kasirkuIconGrad)" />
+  <path
+    d="M168 128h54v112l108-112h68L276 250l126 134h-70L222 268v116h-54V128Z"
+    fill="#FFFFFF"
+  />
+</svg>

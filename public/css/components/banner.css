@@ -1,0 +1,79 @@
+/**
+ * Kasirku v2.0 — System Banners (Trial, Grace, Expired, Demo, Support, Maintenance, Cookie)
+ */
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.banner__content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.banner__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.banner--trial {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-trial-banner);
+  background-color: var(--surface-warning-soft);
+  border-bottom: 1px solid var(--color-trial);
+  color: var(--color-text);
+}
+
+.banner--expired {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-trial-banner);
+  background: var(--gradient-danger);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-expired);
+}
+
+.banner--support {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-support-banner);
+  background-color: var(--color-support);
+  color: var(--color-text-inverse);
+}
+
+.banner--maintenance {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-maintenance);
+  background-color: var(--color-maintenance);
+  color: var(--color-text);
+}
+
+.banner--demo {
+  background-color: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.banner--cookie {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-consent);
+  padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
+  background-color: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--shadow-consent);
+}

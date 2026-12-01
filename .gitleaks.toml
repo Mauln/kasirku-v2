@@ -1,0 +1,11 @@
+title = "Kasirku v2.0 Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow safe example env and test placeholders"
+paths = [
+  '''^\.env\.example$''',
+  '''^docker-compose\.yml$''',
+]
