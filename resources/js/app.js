@@ -11,6 +11,7 @@ import { render, renderNow } from "./core/render.js";
 import { appStore } from "./core/state.js";
 import { showToast } from "./core/toast.js";
 import { initAuthHelpers } from "./modules/auth.js";
+import { initOnboardingHelpers } from "./modules/onboarding.js";
 import { formatRupiah } from "./utils/currency.js";
 import { formatDateId } from "./utils/date.js";
 
@@ -80,6 +81,7 @@ export function initApp() {
   initErrorBoundary();
   initModalListeners();
   initAuthHelpers();
+  initOnboardingHelpers();
   syncOnlineState();
   bindPartialTriggers();
   bindPinPadControls();

@@ -98,12 +98,30 @@
                 </dl>
             </x-card>
 
-            <x-card title="Tahap Setup Berikutnya">
-                <p class="text-sm text-muted">
-                    Akun usaha Anda telah terbentuk dengan tenant terisolasi dan RBAC aktif. Lanjutkan wizard onboarding outlet &amp; perangkat kasir pada Sub-Fase 1B.
-                </p>
-                <div class="mt-4">
-                    <x-badge variant="warning">Setup Step: {{ $tenant?->setup_step ?? 0 }} / 4</x-badge>
+            <x-card title="Outlet &amp; Tim Operasional">
+                <dl class="flex flex-col gap-2 text-sm">
+                    <div class="flex justify-between gap-2">
+                        <dt class="text-muted">Jumlah Outlet</dt>
+                        <dd><strong>{{ isset($outlets) ? $outlets->count() : 0 }} Outlet</strong></dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <dt class="text-muted">Anggota Aktif</dt>
+                        <dd><strong>{{ $teamCount ?? 1 }} Orang</strong></dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <dt class="text-muted">Onboarding</dt>
+                        <dd><x-badge variant="success">Selesai (4/4)</x-badge></dd>
+                    </div>
+                    <div class="flex justify-between gap-2">
+                        <dt class="text-muted">Setup Checklist</dt>
+                        <dd><x-badge variant="info">Step {{ $tenant?->setup_step ?? 1 }} / 10</x-badge></dd>
+                    </div>
+                </dl>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    @if ($user->role !== 'cashier')
+                        <x-button href="/app/outlets" variant="secondary" size="sm">Kelola Outlet</x-button>
+                        <x-button href="/app/team" variant="secondary" size="sm">Kelola Tim</x-button>
+                    @endif
                 </div>
             </x-card>
         </div>
