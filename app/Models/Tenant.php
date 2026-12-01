@@ -78,4 +78,19 @@ class Tenant extends Model
     {
         return $this->hasMany(UserSession::class, 'tenant_id');
     }
+
+    public function outlets(): HasMany
+    {
+        return $this->hasMany(Outlet::class, 'tenant_id');
+    }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(TenantInvitation::class, 'tenant_id');
+    }
+
+    public function posDevices(): HasMany
+    {
+        return $this->hasMany(PosDevice::class, 'tenant_id');
+    }
 }

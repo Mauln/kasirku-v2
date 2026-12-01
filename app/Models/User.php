@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -87,6 +88,26 @@ class User extends Authenticatable
     public function emailVerifications(): HasMany
     {
         return $this->hasMany(EmailVerification::class, 'user_id');
+    }
+
+    public function userOutlets(): HasMany
+    {
+        return $this->hasMany(UserOutlet::class, 'user_id');
+    }
+
+    public function outlets(): BelongsToMany
+    {
+        return $this->belongsToMany(Outlet::class, 'user_outlets', 'user_id', 'outlet_id')
+            ->withPivot('role_in_outlet');
+    }
+
+    public function hasOutletAccess(int $outletId): bool
+    {
+        if ($this->isOwner()) {
+            return true;
+        }
+
+        return $this->userOutlets()->where('outlet_id', $outletId)->exists();
     }
 
     public function isOwner(): bool
