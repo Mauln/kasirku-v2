@@ -187,6 +187,8 @@ it('returns generic login errors, revokes all sessions on logout and password re
         'password_hash' => Hash::make('Rahasia#2026'),
         'role' => 'owner',
         'is_active' => true,
+        'onboarding_step' => 4,
+        'onboarding_completed_at' => now(),
     ]);
 
     $badLogin = $this->post('/login', [
