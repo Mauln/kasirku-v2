@@ -16,6 +16,7 @@
 @import url("./components/banner.css");
 @import url("./components/pos-widgets.css");
 @import url("./components/auth-mfa.css");
+@import url("./components/onboarding.css");
 @import url("./layouts/app.css");
 @import url("./layouts/admin.css");
 @import url("./layouts/pos.css");

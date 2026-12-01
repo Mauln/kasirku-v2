@@ -33,7 +33,7 @@
                 </a>
             </div>
             <ul class="nav-sidebar__list">
-                <li><a class="nav-sidebar__link {{ request()->is('app') ? 'nav-sidebar__link--active' : '' }}" href="/app">Dashboard</a></li>
+                <li><a class="nav-sidebar__link {{ request()->is('app/dashboard') ? 'nav-sidebar__link--active' : '' }}" href="/app/dashboard">Dashboard</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/pos*') ? 'nav-sidebar__link--active' : '' }}" href="/app/pos">POS Kasir</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/reports*') ? 'nav-sidebar__link--active' : '' }}" href="/app/reports">Laporan</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/products*') ? 'nav-sidebar__link--active' : '' }}" href="/app/products">Produk &amp; Modifier</a></li>
@@ -41,7 +41,8 @@
                 <li><a class="nav-sidebar__link {{ request()->is('app/customers*') ? 'nav-sidebar__link--active' : '' }}" href="/app/customers">Pelanggan &amp; Kasbon</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/promotions*') ? 'nav-sidebar__link--active' : '' }}" href="/app/promotions">Promosi</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/shifts*') ? 'nav-sidebar__link--active' : '' }}" href="/app/shifts">Laporan Shift</a></li>
-                <li><a class="nav-sidebar__link {{ request()->is('app/outlets*') ? 'nav-sidebar__link--active' : '' }}" href="/app/outlets">Outlet &amp; Tim</a></li>
+                <li><a class="nav-sidebar__link {{ request()->is('app/outlets*') ? 'nav-sidebar__link--active' : '' }}" href="/app/outlets">Kelola Outlet</a></li>
+                <li><a class="nav-sidebar__link {{ request()->is('app/team*') ? 'nav-sidebar__link--active' : '' }}" href="/app/team">Tim &amp; Akses</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/devices*') ? 'nav-sidebar__link--active' : '' }}" href="/app/devices">Device POS</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/subscription*') ? 'nav-sidebar__link--active' : '' }}" href="/app/subscription">Langganan</a></li>
                 <li><a class="nav-sidebar__link {{ request()->is('app/settings*') ? 'nav-sidebar__link--active' : '' }}" href="/app/settings">Pengaturan</a></li>

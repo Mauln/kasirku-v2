@@ -191,6 +191,8 @@ it('enforces 5-role backoffice RBAC matrix, 3-role merchant RBAC matrix, and Sup
         'password_hash' => Hash::make('Kasir#2026'),
         'role' => 'cashier',
         'is_active' => true,
+        'onboarding_step' => 4,
+        'onboarding_completed_at' => now(),
     ]);
 
     $this->actingAs($cashier, 'web');

@@ -46,9 +46,9 @@ Route::post('/verify-email/resend', [EmailVerificationController::class, 'resend
     ->middleware('auth:web')
     ->name('verification.send');
 
-// Authenticated Merchant Workspace (Sub-Fase 1A Core Stack: auth -> tenant -> role -> audit)
+// Authenticated Merchant Workspace (Sub-Fase 1A/1B Core Stack: auth -> tenant -> onboarded -> role -> audit)
 Route::prefix('app')
-    ->middleware(['auth:web', 'tenant', 'audit'])
+    ->middleware(['auth:web', 'tenant', 'onboarded', 'audit'])
     ->group(function (): void {
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->middleware('role:dashboard:r')

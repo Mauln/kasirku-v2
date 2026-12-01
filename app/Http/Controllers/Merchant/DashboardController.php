@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Merchant;
 
 use App\Http\Controllers\Controller;
+use App\Models\Outlet;
 use App\Models\User;
 use App\Models\UserSession;
 use Illuminate\Http\Request;
@@ -24,10 +25,20 @@ class DashboardController extends Controller
             ->latest('last_activity_at')
             ->get();
 
+        $outlets = Outlet::query()
+            ->orderBy('id')
+            ->get();
+
+        $teamCount = User::query()
+            ->where('is_active', true)
+            ->count();
+
         return view('merchant.dashboard.index', [
             'user' => $user,
             'tenant' => $tenant,
             'activeSessions' => $activeSessions,
+            'outlets' => $outlets,
+            'teamCount' => $teamCount,
         ]);
     }
 }
