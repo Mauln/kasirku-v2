@@ -2,9 +2,9 @@ name: Kasirku CI (11-Step Pipeline)
 
 on:
   pull_request:
-    branches: [main, develop, staging, 'feat/**']
+    branches: [main, develop, staging]
   push:
-    branches: [main, develop, staging, 'feat/**']
+    branches: [main, develop, staging]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

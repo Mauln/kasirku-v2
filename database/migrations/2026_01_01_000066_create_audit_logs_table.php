@@ -26,11 +26,11 @@ return new class extends Migration
             $table->string('ip_address', 45)->nullable();
             $table->timestamp('created_at')->nullable()->useCurrent();
 
-            $table->index('tenant_id', 'idx_tenant');
-            $table->index(['actor_type', 'actor_id'], 'idx_actor');
-            $table->index('action', 'idx_action');
-            $table->index(['entity_type', 'entity_id'], 'idx_entity');
-            $table->index('created_at', 'idx_created');
+            $table->index('tenant_id', 'idx_audit_tenant');
+            $table->index(['actor_type', 'actor_id'], 'idx_audit_actor');
+            $table->index('action', 'idx_audit_action');
+            $table->index(['entity_type', 'entity_id'], 'idx_audit_entity');
+            $table->index('created_at', 'idx_audit_created');
             $table->foreign('tenant_id')->references('id')->on('tenants')->nullOnDelete();
         });
     }
