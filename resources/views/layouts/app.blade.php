@@ -55,6 +55,15 @@
                     <strong>@yield('header_title', 'Merchant Workspace')</strong>
                 </div>
                 <div class="flex items-center gap-2">
+                    <button
+                        type="button"
+                        class="search-trigger"
+                        data-global-search-open
+                        aria-label="Buka Pencarian Global (Ctrl+K)"
+                    >
+                        <span>Cari cepat...</span>
+                        <kbd class="search-trigger__kbd">Ctrl+K</kbd>
+                    </button>
                     @include('components.env-badge', ['audience' => 'merchant'])
                     @yield('header_actions')
                 </div>
@@ -75,6 +84,28 @@
         <a class="nav-bottom__item {{ request()->is('app/products*') ? 'nav-bottom__item--active' : '' }}" href="/app/products">Produk</a>
         <a class="nav-bottom__item {{ request()->is('app/settings*') ? 'nav-bottom__item--active' : '' }}" href="/app/settings">Atur</a>
     </nav>
+
+    <x-modal id="global-search-modal" title="Pencarian Global (Ctrl+K)" size="lg">
+        <div class="search-palette">
+            <div class="search-palette__input-wrap">
+                <label class="sr-only" for="global-search-query">Cari produk, pelanggan, order, PO, atau supplier</label>
+                <input
+                    id="global-search-query"
+                    type="search"
+                    class="input"
+                    placeholder="Ketik kata kunci pencarian (maks. 5 per kategori)..."
+                    autocomplete="off"
+                    data-global-search-input
+                >
+                <p class="text-xs text-muted" data-global-search-status aria-live="polite"></p>
+            </div>
+            <div class="search-palette__results" data-global-search-results>
+                <div class="search-palette__empty">
+                    Ketik kata kunci untuk mencari data usaha Anda.
+                </div>
+            </div>
+        </div>
+    </x-modal>
 
     @include('components.toast')
     @stack('modals')
