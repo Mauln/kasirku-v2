@@ -41,9 +41,19 @@
                 @if (!empty($step['done']))
                     <span class="badge badge--active">Selesai</span>
                 @else
-                    <x-button variant="secondary" size="sm" :href="$step['href'] ?? '#'">
-                        Mulai
-                    </x-button>
+                    <div class="setup-checklist__actions">
+                        <x-button variant="secondary" size="sm" :href="$step['href'] ?? '#'">
+                            {{ $step['cta'] ?? 'Mulai' }}
+                        </x-button>
+                        @if (!empty($step['key']))
+                            <form method="post" action="/app/setup/steps/{{ $step['key'] }}/complete">
+                                @csrf
+                                <x-button type="submit" variant="ghost" size="sm">
+                                    {{ !empty($step['skippable']) ? 'Lewati' : 'Tandai Selesai' }}
+                                </x-button>
+                            </form>
+                        @endif
+                    </div>
                 @endif
             </li>
         @endforeach

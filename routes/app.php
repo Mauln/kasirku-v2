@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Merchant\GlobalSearchController;
 use App\Http\Controllers\Merchant\OnboardingController;
 use App\Http\Controllers\Merchant\OutletController;
+use App\Http\Controllers\Merchant\SetupChecklistController;
 use App\Http\Controllers\Merchant\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -66,5 +68,17 @@ Route::prefix('app')
             Route::post('/team/{memberId}/toggle-active', [TeamController::class, 'toggleActive'])
                 ->middleware('role:team:rw')
                 ->name('merchant.team.toggle');
+
+            // Sub-Fase 1C: Setup Awal Owner (10 Langkah) & Pencarian Global (Ctrl+K)
+            Route::post('/setup/dismiss', [SetupChecklistController::class, 'dismiss'])
+                ->middleware('role:dashboard:rw')
+                ->name('merchant.setup.dismiss');
+            Route::post('/setup/steps/{stepKey}/complete', [SetupChecklistController::class, 'completeStep'])
+                ->middleware('role:dashboard:rw')
+                ->name('merchant.setup.complete');
+
+            Route::get('/api/partials/search/results', [GlobalSearchController::class, 'results'])
+                ->middleware(['role:dashboard:r', 'partial', 'throttle:global-search'])
+                ->name('merchant.search.results');
         });
     });

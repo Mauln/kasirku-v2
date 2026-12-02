@@ -8,12 +8,15 @@ use App\Http\Controllers\Controller;
 use App\Models\Outlet;
 use App\Models\User;
 use App\Models\UserSession;
+use App\Services\Setup\SetupChecklistService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
+    public function __construct(private readonly SetupChecklistService $checklistService) {}
+
     public function index(Request $request): View
     {
         /** @var User $user */
@@ -33,12 +36,17 @@ class DashboardController extends Controller
             ->where('is_active', true)
             ->count();
 
+        $setupChecklist = $tenant
+            ? $this->checklistService->buildChecklistForTenant($tenant, (string) $user->role)
+            : null;
+
         return view('merchant.dashboard.index', [
             'user' => $user,
             'tenant' => $tenant,
             'activeSessions' => $activeSessions,
             'outlets' => $outlets,
             'teamCount' => $teamCount,
+            'setupChecklist' => $setupChecklist,
         ]);
     }
 }

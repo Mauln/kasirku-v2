@@ -55,6 +55,10 @@
             </div>
         @endif
 
+        @if (!empty($setupChecklist['should_show']))
+            <x-setup-checklist :steps="$setupChecklist['steps']" />
+        @endif
+
         <div class="grid grid--cols-3 gap-4">
             <x-card title="Profil Tenant">
                 <dl class="flex flex-col gap-2 text-sm">
@@ -114,7 +118,15 @@
                     </div>
                     <div class="flex justify-between gap-2">
                         <dt class="text-muted">Setup Checklist</dt>
-                        <dd><x-badge variant="info">Step {{ $tenant?->setup_step ?? 1 }} / 10</x-badge></dd>
+                        <dd>
+                            @if (!empty($setupChecklist['is_completed']))
+                                <x-badge variant="success">Setup Selesai (10/10)</x-badge>
+                            @elseif (!empty($setupChecklist['is_dismissed']))
+                                <x-badge variant="info">Dilewati ({{ $setupChecklist['completed_count'] ?? 1 }}/10)</x-badge>
+                            @else
+                                <x-badge variant="info">{{ $setupChecklist['completed_count'] ?? ($tenant?->setup_step ?? 1) }} / 10</x-badge>
+                            @endif
+                        </dd>
                     </div>
                 </dl>
                 <div class="flex flex-wrap gap-2 mt-4">

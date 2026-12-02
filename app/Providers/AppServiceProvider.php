@@ -90,6 +90,12 @@ class AppServiceProvider extends ServiceProvider
 
             return Limit::perMinute(60)->by((string) $key);
         });
+
+        RateLimiter::for('global-search', function (Request $request): Limit {
+            $key = $request->user('web')?->getAuthIdentifier() ?: $request->ip();
+
+            return Limit::perMinute(60)->by((string) $key);
+        });
     }
 
     private function registerAdapters(): void
